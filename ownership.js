@@ -10,6 +10,8 @@
 //
 // Nothing loads until the layer is switched on.
 
+import { isKmlAt } from './kml.js';
+
 const BLM = 'https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_Cached_without_PriUnk/MapServer';
 // USGS publishes PAD-US as several services with the same records. Each one
 // allows only 60 heavy lookups a minute across all its users, so if one is
@@ -580,6 +582,7 @@ export function initOwnership(map, { onChange } = {}) {
     if (!on || map.getZoom() < 8) return;
     // Let clicks on markers and popups do their own thing.
     if (e.originalEvent.target.closest?.('.maplibregl-marker, .maplibregl-popup')) return;
+    if (isKmlAt(map, e.point)) return; // a KML place or shape: its own popup opens
     inspect(e.lngLat);
   });
 

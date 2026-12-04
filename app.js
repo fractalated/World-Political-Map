@@ -4,6 +4,7 @@ import { initAdminColors } from './admin-colors.js';
 import { initLegend, areaName } from './legend.js';
 import { initOwnership } from './ownership.js';
 import { initBasemap } from './basemap.js';
+import { initKml } from './kml.js';
 
 // ---------------------------------------------------------------------------
 // 1. Find the newest Overture Maps boundary release (they publish monthly).
@@ -315,5 +316,8 @@ initSearch(map, {
     }, 4000);
   },
 });
+
+// ---- KML/KMZ pane ----
+initKml(map);
 
 console.info(`Boundaries: Overture Maps ${overture.release}\nBase map: OpenFreeMap (weekly OpenStreetMap build)`);
